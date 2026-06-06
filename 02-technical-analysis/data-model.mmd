@@ -1,0 +1,172 @@
+---
+title: Nexus Class Diagram
+---
+classDiagram
+    
+    Company "1" -- "0..*" Job
+    Company "1" -- "0..*" CompanyRelations : ParentCompany
+    Company "1" -- "0..*" CompanyRelations : ChildCompany
+    
+    Company "1" -- "0..*" CompanyAddress
+    CompanyAddress "1" -- "0..*" Address
+    
+    Company "1" -- "0..*" CompanyPhoneNumber
+    CompanyPhoneNumber "1" -- "0..*" PhoneNumber
+
+    RelationshipType "1" -- "0..*" CompanyRelations
+
+    Job "1" -- "0..*" ContractType
+
+    Person "1" -- "0..*" Job
+
+    Person "1" -- "0..*" Education
+    Person "1" -- "1" Social
+    Education "1" -- "1" Degree
+
+    Job "1" -- "0..*" SkillJob
+    Skill "1" -- "0..*" SkillJob
+
+    Company "1" -- "0..*" Vacature
+    Vacature "1" -- "0..*" SkillRequirement
+    Skill "1" -- "0..*" SkillRequirement
+
+
+
+    
+    class Company {
+        +int Id
+        +string KboNumber
+        +string Name
+        +string Website
+    }
+
+    class CompanyPhoneNumber {
+        +int Id
+        +int CompanyId
+        +int PhoneNumberId
+    }
+
+    class PhoneNumber {
+        +int Id
+        +int CompanyId
+        +string Number
+    }
+
+    class CompanyAddress {
+        +int Id
+        +int CompanyId
+        +int AddressId
+    }
+    class Address {
+        +int Id
+        +int CompanyId
+        +string Street
+        +string City
+        +string PostalCode
+        +string Country
+    }
+
+    class Job {
+        +int Id
+        +int CompanyId
+        +int PersonId
+        +int ContractTypeId
+        +string Title
+        +Date StartDate
+        +Date EndDate
+        +bool IsCurrent
+    }
+
+    class ContractType {
+        +int Id
+        +string Name
+    }
+
+    class Person {
+        +int Id
+        +string FirstName
+        +string LastName
+        +string EmailAddress
+        +string LinkedIn
+        +string GitHub
+        +string PhoneNumber
+    }
+
+    class Social {
+        +int Id
+        +int PersonId
+        +string Type
+        +string Url
+    }
+
+    class Education {
+        +int Id
+        +int PersonId
+        +int DegreeId
+    }
+
+    class Degree {
+        +int Id
+        +int SchoolId
+        +string Name
+        +EnumType Type
+    }
+
+
+    class CompanyRelations {
+        +int Id
+        +int ParentCompanyId
+        +int ChildCompanyId
+        +int RelationshipTypeId
+    }
+
+    class RelationshipType {
+        +int Id
+        +string Name
+    }
+
+    class Vacature {
+        +int Id
+        +int CompanyId
+        +string Title
+        +string Description
+        +Date PostedDate
+        +string Platform
+        +string Url
+    }
+
+    class SkillJob {
+        +int Id
+        +int SkillId
+        +int JobId
+    }
+
+    class SkillRequirement {
+        +int Id
+        +int SkillId
+        +int VacatureId
+        +bool IsRequired
+    }
+
+    class Skill {
+        +int Id
+        +int CategoryId
+        +string Name
+    }
+
+    class ScrapeTarget {
+        +int Id
+        +string Name
+        +string Url
+        +string Platform
+        +bool IsActive
+        +DateTime? LastScrapedAt
+        +string StatusScrape
+        +bool CanPaginate
+        +string JobCardSelector
+        +string TitleSelector
+        +string CompanySelector
+        +string LocationSelector
+        +string LinkSelector
+        +string PaginationNextSelector
+    }
